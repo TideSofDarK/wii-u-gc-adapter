@@ -39,17 +39,17 @@
 
 const int BUTTON_OFFSET_VALUES[16] = {
    BTN_START,
-   BTN_Z,
    BTN_TR,
-   BTN_TL,
+   BTN_TR2,
+   BTN_TL2,
    -1,
    -1,
    -1,
    -1,
-   BTN_B,
-   BTN_Y,
-   BTN_X,
-   BTN_A,
+   BTN_SOUTH,
+   BTN_WEST,
+   BTN_EAST,
+   BTN_NORTH,
    BTN_DPAD_LEFT,
    BTN_DPAD_RIGHT,
    BTN_DPAD_DOWN,
@@ -479,7 +479,7 @@ static void handle_payload(int i, struct ports *port, unsigned char *payload, st
 void print_calibration_data()
 {
    for (size_t i = 0; i < sizeof(AXIS_MIN_VALUES); i++) {
-      printf("%d,%d,", AXIS_MIN_VALUES[i], AXIS_MAX_VALUES[i]);
+      printf("%d,%d,", AXIS_MIN_VALUES[AXIS_OFFSET_VALUES[i]], AXIS_MAX_VALUES[AXIS_OFFSET_VALUES[i]]);
    }
    printf("\n");
 }
